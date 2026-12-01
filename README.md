@@ -1,6 +1,9 @@
 # Tiny Checkers — the strongest checkers engine in 4 KB of Python
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/c/tiny-checkers-01-run-20261201)
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Mardanyxyz/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/Mardanyxyz/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Entry for the [tiny-checkers bounty](https://make.fun/c/tiny-checkers-01-run-20261201): the strongest checkers engine in 4 KB of Python, 1 December 2026.
@@ -29,3 +32,4 @@ against the kit's own `Position` class on 1,200 random positions, 0 mismatches.
 ```sh
 MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 main.py
 ```
+
