@@ -1,4 +1,4 @@
-# Tiny Checkers — the strongest checkers engine in 4 KB of Python
+# Tiny checkers v2
 
 [![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/Mardanyxyz/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
@@ -6,30 +6,26 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Entry for the [tiny-checkers bounty](https://make.fun/c/tiny-checkers-01-run-20261201): the strongest checkers engine in 4 KB of Python, 1 December 2026.
 
-## Engine
+A 4 KB checkers engine (English draughts, OpenSpiel rules) for the
+make.fun tiny-checkers bounty. Bitboard alpha-beta with PVS, a
+transposition table, killer-move ordering, quiescence through forced
+captures, and a tapered material + piece-square evaluation with
+endgame mop-up. The search uses a fixed 13,000-node budget per move:
+no clock, no randomness, so every trial replays move for move.
 
-`main.py` (4,027 bytes, Python 3.13 stdlib only) plays OpenSpiel checkers
-through the env at `$MAKEFUN_ENV_URL` (`POST /game`, `POST /move`):
+Local practice trials (kit `program/env` + scorer, 1 CPU):
 
-- negamax alpha-beta with a transposition table, 2 killer moves per ply,
-  and capture-only quiescence (captures are compulsory, so a node with a
-  capture never stands pat)
-- fixed node budget of 24,000 nodes per move — never a clock, so trials
-  replay byte for byte; iterative deepening to depth 12
-- the search sees the no-capture count (a 40-ply drift is scored a draw)
-  and the eval favours trading pieces when ahead, so won endgames convert
-- eval: man 100, king 200, advancement / back-rank / centre terms
+- trial-0: Elo 1122 (5W 15D 4L), 282 s thinking
+- trial-1: Elo 1195 (6W 13D 5L), 254 s thinking
+- trial-2: Elo 1217 (2W 18D 4L), 280 s thinking
+- trial-3: Elo 1138 (5W 13D 6L), 225 s thinking
+- trial-4: Elo 1151 (2W 15D 7L), 248 s thinking
 
-Local trials (kit env + official scorer): trial-2 Elo 1139, 6W 10D 8L,
-203 s of the 360 s trial clock; 20/20 vs a random mover and 20/20 vs a
-greedy capture-first opponent, 0 illegal moves; move generation cross-checked
-against the kit's own `Position` class on 1,200 random positions, 0 mismatches.
+Mean Elo 1165 over the five instances, vs v1's 1030. Max single
+move 1.34 s; whole trials well inside the 360 s clock.
 
-## Run
+## Files
 
-```sh
-MAKEFUN_ENV_URL=http://127.0.0.1:8080 python3 main.py
-```
-
+- `main.py` — the whole engine, 4,095 bytes, Python 3.13 stdlib only
+- `LICENSE` — MIT
